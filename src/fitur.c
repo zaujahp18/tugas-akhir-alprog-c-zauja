@@ -1,0 +1,159 @@
+#include <ctype.h>
+#include <stdio.h>
+#include <string.h>
+#include "fitur.h"
+
+static void bersihkanSisaBaris(void) {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF) {
+    }
+}
+
+static int bacaBarisAman(const char *prompt, char *buf, int ukuran) {
+    if (prompt != NULL) {
+        printf("%s", prompt);
+    }
+    if (fgets(buf, ukuran, stdin) == NULL) {
+        return 0;
+    }
+
+    size_t len = strlen(buf);
+    if (len > 0 && buf[len - 1] == '\n') {
+        buf[--len] = '\0';
+        if (len > 0 && buf[len - 1] == '\r') {
+            buf[--len] = '\0';
+        }
+        return 1;
+    }
+
+    bersihkanSisaBaris();
+    return -1;
+}
+
+static int hanyaSpasi(const char *teks) {
+    for (size_t i = 0; teks[i] != '\0'; i++) {
+        if (!isspace((unsigned char)teks[i])) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
+int bacaInt(const char *prompt, int *hasil) {
+    char buf[64];
+    char sisa;
+    int status = bacaBarisAman(prompt, buf, sizeof(buf));
+    if (status == 0) {
+        return 0;
+    }
+    if (status == -1 || sscanf(buf, " %d %c", hasil, &sisa) != 1) {
+        return -1;
+    }
+    return 1;
+}
+
+int bacaFloat(const char *prompt, float *hasil) {
+    char buf[64];
+    char sisa;
+    int status = bacaBarisAman(prompt, buf, sizeof(buf));
+    if (status == 0) {
+        return 0;
+    }
+    if (status == -1 || sscanf(buf, " %f %c", hasil, &sisa) != 1) {
+        return -1;
+    }
+    return 1;
+}
+
+int bacaTeks(const char *prompt, char *tujuan, int maxLen) {
+    char buf[128];
+    while (1) {
+        int status = bacaBarisAman(prompt, buf, sizeof(buf));
+        if (status == 0) {
+            return 0;
+        }
+        if (status == -1 || (int)strlen(buf) >= maxLen) {
+            printf("Input terlalu panjang (maksimal %d karakter).\n", maxLen - 1);
+            continue;
+        }
+        if (hanyaSpasi(buf)) {
+            printf("Input tidak boleh kosong.\n");
+            continue;
+        }
+        strcpy(tujuan, buf);
+        return 1;
+    }
+}
+
+int cariIndexByID(const Siswa data[], int n, const char *id) {
+    for (int i = 0; i < n; i++) {
+        if (strcmp(data[i].id, id) == 0) {
+            return i;
+        }
+    }
+    return -1;
+}
+
+void isiStatusGrade(Siswa *s) {
+    if (s->nilai >= 85.0f) {
+        strcpy(s->grade, "A");
+    } else if (s->nilai >= 75.0f) {
+        strcpy(s->grade, "B");
+    } else if (s->nilai >= 65.0f) {
+        strcpy(s->grade, "C");
+    } else if (s->nilai >= 50.0f) {
+        strcpy(s->grade, "D");
+    } else {
+        strcpy(s->grade, "E");
+    }
+
+    if (s->nilai >= KKM) {
+        strcpy(s->status, "Lulus");
+    } else {
+        strcpy(s->status, "Remedial");
+    }
+}
+
+void tambahData(Siswa data[], int *n) {
+    if (*n >= MAX_SISWA) {
+        printf("\nPenyimpanan penuh! Maksimal %d data mahasiswa.\n", MAX_SISWA);
+        return;
+    }
+
+    Siswa baru;
+    printf("\n--- Tambah Data Nilai ---\n");
+
+    while (1) {
+        if (!bacaTeks("Masukkan ID/NIM : ", baru.id, sizeof(baru.id))) {
+            return;
+        }
+        if (cariIndexByID(data, *n, baru.id) != -1) {
+            printf("ID '%s' sudah terdaftar! Gunakan ID lain.\n", baru.id);
+            continue;
+        }
+        break;
+    }
+
+    if (!bacaTeks("Masukkan Nama   : ", baru.nama, sizeof(baru.nama))) {
+        return;
+    }
+
+    while (1) {
+        int st = bacaFloat("Masukkan Nilai (0 - 100): ", &baru.nilai);
+        if (st == 0) {
+            return;
+        }
+        if (st != 1 || baru.nilai < 0.0f || baru.nilai > 100.0f) {
+            printf("Nilai tidak valid! Masukkan angka antara 0.0 sampai 100.0.\n");
+            continue;
+        }
+        break;
+    }
+
+    isiStatusGrade(&baru);
+    data[*n] = baru;
+    (*n)++;
+
+    printf("Data berhasil ditambahkan: %s (%s) | Grade %s | %s\n",
+           baru.nama, baru.id, baru.grade, baru.status);
+}

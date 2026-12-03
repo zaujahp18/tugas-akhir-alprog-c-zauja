@@ -1,40 +1,33 @@
 #include <stdio.h>
-#include <string.h>
+#include "fitur.h"
 
-#define MAX_SISWA 50
-#define KKM 75.0f
+static void tampilkanMenu(int jumlahData) {
+    printf("\n=============================================\n");
+    printf("   PENCATAT NILAI KUIS / LATIHAN HARIAN\n");
+    printf("=============================================\n");
+    printf("Data tersimpan: %d / %d | KKM: %.1f\n", jumlahData, MAX_SISWA, KKM);
+    printf("---------------------------------------------\n");
+    printf("[1] Tambah Data Nilai\n");
+    printf("[2] Tampilkan Daftar & Rekap Nilai\n");
+    printf("[3] Urutkan Nilai (Peringkat / Remedial)\n");
+    printf("[4] Cari Mahasiswa (berdasarkan ID)\n");
+    printf("[0] Keluar\n");
+    printf("---------------------------------------------\n");
+}
 
 int main(void) {
-    int jumlahData = 0;
+    Siswa data[MAX_SISWA];
+    int n = 0;
     int pilihan = -1;
-    char buf[32];
-    char sisa;
 
     do {
-        printf("\n=============================================\n");
-        printf("   PENCATAT NILAI KUIS / LATIHAN HARIAN\n");
-        printf("=============================================\n");
-        printf("Data tersimpan: %d / %d | KKM: %.1f\n", jumlahData, MAX_SISWA, KKM);
-        printf("---------------------------------------------\n");
-        printf("[1] Tambah Data Nilai\n");
-        printf("[2] Tampilkan Daftar & Rekap Nilai\n");
-        printf("[3] Urutkan Nilai (Peringkat / Remedial)\n");
-        printf("[4] Cari Mahasiswa (berdasarkan ID)\n");
-        printf("[0] Keluar\n");
-        printf("---------------------------------------------\n");
-        printf("Pilih menu [0-4]: ");
-
-        if (fgets(buf, sizeof(buf), stdin) == NULL) {
+        tampilkanMenu(n);
+        int st = bacaInt("Pilih menu [0-4]: ", &pilihan);
+        if (st == 0) {
             printf("\nInput berakhir. Program ditutup.\n");
             break;
         }
-        if (strchr(buf, '\n') == NULL) {
-            int c;
-            while ((c = getchar()) != '\n' && c != EOF) {
-            }
-        }
-
-        if (sscanf(buf, " %d %c", &pilihan, &sisa) != 1) {
+        if (st != 1) {
             printf("Input tidak valid! Masukkan angka 0 sampai 4.\n");
             pilihan = -1;
             continue;
@@ -42,7 +35,7 @@ int main(void) {
 
         switch (pilihan) {
             case 1:
-                printf("\n[Info] Fitur Tambah Data Nilai belum diimplementasikan.\n");
+                tambahData(data, &n);
                 break;
             case 2:
                 printf("\n[Info] Fitur Tampilkan Daftar & Rekap Nilai belum diimplementasikan.\n");
