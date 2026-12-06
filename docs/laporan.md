@@ -1,47 +1,60 @@
-# Laporan Proyek Akhir — Sistem Pencatat Nilai Kuis / Latihan Harian (CLI)
+# Laporan Tugas Akhir - Pencatat Nilai Kuis / Latihan Harian
 
-## 1. Ringkasan Proyek
-Proyek ini merupakan implementasi dari rancangan pada [usulan-masalah.md](usulan-masalah.md) dan [rancangan.md](rancangan.md) berupa aplikasi terminal (CLI) berbahasa C untuk mencatat serta merekap nilai kuis harian kelas berkapasitas hingga 50 mahasiswa. Program dibangun menggunakan pustaka standar C (`stdio.h`, `string.h`, `ctype.h`) dan dipisah menjadi modul menu (`src/main.c`) serta modul fitur (`src/fitur.h` dan `src/fitur.c`).
+## 1. Analisis Masalah
+Program ini ditujukan untuk dosen, asisten praktikum, atau tutor kelas dengan jumlah peserta sekitar 20 sampai 50 mahasiswa. Selama ini, nilai kuis atau latihan harian sering masih dicatat di kertas atau catatan terpisah, sehingga saat ingin merekap rata-rata kelas, mencari nilai tertinggi dan terendah, serta memisahkan peserta yang lulus dan remedial harus dihitung manual satu per satu.
 
-## 2. Implementasi Fitur
-Sesuai rancangan awal, fitur yang telah selesai dibangun meliputi:
-1. **Tambah Data Nilai (`[1]`):** Membaca ID/NIM, nama, dan nilai (`0.0`–`100.0`) dengan validasi duplikasi ID, kekosongan teks, panjang karakter, serta rentang angka. Grade (`A`–`E`) dan status (`Lulus`/`Remedial` dengan KKM `75.0`) otomatis diisi melalui `isiStatusGrade`.
-2. **Tampilkan Daftar & Rekap Nilai (`[2]`):** Menyajikan tabel daftar nilai sekaligus rekap kelas dalam satu layar melalui `tampilkanRingkasanNilai`, mencakup total mahasiswa, rata-rata nilai, nilai tertinggi & terendah beserta namanya, serta jumlah dan persentase kelulusan/remedial.
-3. **Urutkan Nilai (`[3]`):** Mengurutkan data berdasarkan `nilai` menggunakan *Bubble Sort* (pilihan `1` Descending atau `2` Ascending) dan langsung memperbarui tampilan tabel beserta rekapnya.
-4. **Cari Mahasiswa (`[4]`):** Mencari data mahasiswa berdasarkan ID/NIM menggunakan *Linear Search* (`cariIndexByID`) dan menampilkan detailnya.
-5. **Navigasi Menu Berulang (`[0]`):** Menu berjalan terus dalam loop `do-while` sampai pengguna memilih `0` (Keluar). Input menu yang salah ditangani aman tanpa membuat program macet.
+Dari pengalaman saya saat mengikuti kelas dan obrolan singkat dengan penanggung jawab mata kuliah, bagian yang paling menyita waktu terjadi setelah kuis dikumpulkan. Pengajar kesulitan menyortir catatan dengan cepat untuk melihat siapa yang harus remedial, dan harus membuka catatan satu per satu ketika ada mahasiswa yang menanyakan nilainya berdasarkan NIM.
 
-## 3. Struktur Repositori
-```text
-tugas-akhir-alprog-c-zauja/
-├── README.md
-├── .gitignore
-├── data/
-│   ├── .gitignore
-│   └── contoh-data.txt
-├── docs/
-│   ├── usulan-masalah.md
-│   ├── rancangan.md
-│   ├── laporan.md
-│   ├── pengujian.md
-│   ├── catatan-proses.md
-│   └── penggunaan-ai.md
-└── src/
-    ├── main.c
-    ├── fitur.h
-    └── fitur.c
-```
+## 2. Solusi dan Batasan
+Untuk membantu masalah tersebut, saya membuat program terminal (CLI) berbahasa C bernama **Pencatat Nilai Kuis / Latihan Harian** di berkas `src/main.c`. Program ini bisa mencatat data nilai mahasiswa, memberi grade dan status kelulusan otomatis, menampilkan tabel beserta rekap statistik dalam satu layar, mengurutkan nilai, dan mencari mahasiswa berdasarkan ID.
 
-## 4. Cara Kompilasi dan Menjalankan
-Dari folder utama repositori, jalankan perintah kompilasi:
+Supaya sesuai dengan materi yang sudah saya pelajari, program ini dibatasi sebagai berikut:
+- Penyimpanan sementara di memori saja (belum menyimpan ke file permanen).
+- Kapasitas maksimal `MAX_DATA = 50` mahasiswa.
+- Nilai minimal lulus tetap `KKM = 75.0f`.
+- Program selalu dimulai dari `0` data (data contoh disiapkan terpisah di `data/contoh-data.txt` untuk diinput manual).
+- Tampilan hanya di terminal (CLI), tanpa tampilan jendela grafis.
+
+## 3. Penjelasan Data yang Dipakai
+Data mahasiswa disimpan dalam array `Siswa data[50]`. Setiap data bertipe `struct Siswa` yang berisi:
+- `id[15]`: ID atau NIM mahasiswa (harus unik/tidak boleh kembar).
+- `nama[50]`: nama mahasiswa.
+- `nilai` (`float`): nilai kuis antara `0.0` sampai `100.0`.
+- `grade[3]`: huruf nilai otomatis (`A` mulai 85, `B` mulai 75, `C` mulai 65, `D` mulai 50, `E` di bawah 50).
+- `status[12]`: keterangan `Lulus` jika nilai >= `75.0` atau `Remedial` jika di bawah `75.0`.
+
+Untuk kebutuhan demo dan pengujian manual, tersedia 5 data contoh di `data/contoh-data.txt` (`M001` sampai `M005`).
+
+## 4. Pembagian Fungsi di `src/main.c`
+Seluruh kode diletakkan di satu file `src/main.c` agar sederhana, dengan 8 fungsi di luar `main`:
+1. `buangEnter`: membuang sisa ketikan atau tombol enter supaya tidak mengganggu input berikutnya.
+2. `bacaTeks`: membaca teks memakai `fgets` dan membersihkan tanda enter di ujung teks.
+3. `cariPosisiID`: mencari posisi indeks mahasiswa berdasarkan ID dari awal sampai akhir.
+4. `isiGradeStatus`: menentukan huruf `grade` dan tulisan `status` berdasarkan `nilai`.
+5. `tambahData`: memvalidasi kapasitas, ID unik, nama tidak kosong, dan rentang nilai `0` sampai `100`, lalu menambah data ke array.
+6. `tampilkanData`: menampilkan pesan jika data kosong, atau mencetak tabel nilai dan rekap kelas (total peserta, rata-rata, nilai tertinggi dan terendah beserta namanya, serta jumlah dan persentase lulus maupun remedial).
+7. `urutkanData`: mengurutkan nilai dari terbesar ke terkecil (pilihan `1`) atau terkecil ke terbesar (pilihan `2`), lalu memanggil `tampilkanData`.
+8. `cariData`: meminta ketikan ID, memanggil `cariPosisiID`, lalu menampilkan rincian mahasiswa atau pesan tidak ditemukan.
+
+## 5. Alasan Memilih Bubble Sort dan Linear Search
+- **Bubble Sort (untuk mengurutkan nilai):** Cara kerjanya sederhana karena hanya memakai perulangan `for` bersarang untuk membandingkan dua nilai yang bersebelahan dan menukarnya jika urutannya salah. Untuk jumlah data maksimal 50 mahasiswa, cara ini masih sangat cepat dan mudah saya pahami tanpa rumus yang rumit.
+- **Linear Search (untuk mencari ID):** Cara kerjanya mengecek data satu per satu dari indeks `0` sampai data terakhir memakai perulangan `for` dan `strcmp`. Selain mudah dibuat, cara ini bisa langsung dipakai meskipun data belum diurutkan terlebih dahulu.
+
+## 6. Cara Compile dan Menjalankan Program
+Untuk mengompilasi `src/main.c` dengan `gcc`, jalankan perintah berikut di folder utama proyek:
+
 ```bash
-gcc -Wall -Wextra src/main.c src/fitur.c -o pencatat-nilai
+gcc -Wall -Wextra src/main.c -o pencatat-nilai
 ```
-Lalu jalankan program pada lingkungan Linux/macOS/WSL/Codespaces:
+
+Lalu jalankan di terminal Linux, WSL, GitHub Codespaces, atau lewat OnlineGDB:
+
 ```bash
 ./pencatat-nilai
 ```
-*(Jika menggunakan Windows yang membatasi eksekusi `.exe` lokal karena Device Guard/Application Control, program dapat dijalankan lewat GitHub Codespaces atau compiler online seperti OnlineGDB dengan mengunggah `fitur.h`, `fitur.c`, dan `main.c`.)*
 
-## 5. Kesimpulan dan Saran Pengembangan
-Seluruh fungsi yang direncanakan di awal proyek sudah berjalan terpisah dan modular tanpa duplikasi logika pencarian maupun tampilan rekap. Untuk pengembangan selanjutnya, program dapat ditambah fitur simpan/muat berkas (`.csv` atau `.txt`) agar data tetap tersimpan setelah aplikasi ditutup, serta fitur ubah atau hapus data mahasiswa.
+## 7. Kekurangan Program
+1. Data akan hilang ketika program ditutup karena belum ada fitur simpan atau baca dari file.
+2. Kapasitas maksimal hanya 50 mahasiswa dalam satu daftar kuis.
+3. Belum ada fitur untuk mengubah atau menghapus data mahasiswa yang sudah terlanjur dimasukkan.
+4. Nilai KKM masih tetap `75.0` di dalam kode dan belum bisa diganti langsung lewat menu.

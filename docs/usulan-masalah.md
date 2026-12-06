@@ -1,22 +1,24 @@
 # Usulan Masalah
 
-## Latar Belakang
-Pada perkuliahan atau sesi praktikum yang pesertanya sekitar 20 sampai 50 mahasiswa, nilai kuis atau latihan harian masih sering dicatat seadanya di kertas atau catatan terpisah. Biasanya masalah baru terasa setelah kuis selesai dan harus merekap hasilnya dengan cepat—misalnya menghitung rata-rata kelas, mencari siapa yang nilainya paling tinggi atau paling rendah, mengurutkan nilai untuk memisahkan peserta yang tuntas dan yang perlu remedial, serta mengecek nilai mahasiswa tertentu lewat NIM atau ID-nya.
+## 1. Konteks dan Pengguna
+Program ini saya buat untuk dipakai di kelas perkuliahan atau sesi praktikum yang biasanya diikuti sekitar 20 sampai 50 mahasiswa. Penggunanya adalah dosen, asisten praktikum, atau tutor kelas yang perlu mencatat dan mengecek hasil kuis atau latihan harian setelah kelas selesai.
 
-Kalau semua itu dihitung manual satu per satu, prosesnya cukup makan waktu dan gampang keliru, apalagi kalau datanya sudah puluhan mahasiswa.
+## 2. Masalah dan Cara Saat Ini
+Saat ini, nilai kuis harian sering masih dicatat di kertas atau file catatan biasa secara terpisah. Masalahnya muncul ketika pengajar ingin langsung tahu gambaran hasil kelas hari itu, misalnya siapa saja yang nilainya sudah mencapai batas lulus, siapa yang harus remedial, berapa nilai rata-rata kelas, dan berapa nilai paling tinggi atau paling rendah. Kalau semua itu dihitung satu per satu dengan kalkulator atau dicek manual dari baris ke baris, pekerjaannya jadi lama dan gampang salah hitung.
 
-## Solusi yang Diusulkan
-Untuk membantu evaluasi kuis harian tersebut, saya berencana membuat program berbasis terminal (CLI) menggunakan bahasa C yang ringan dan langsung fokus ke pencatatan satu daftar nilai kuis aktif.
+## 3. Bukti Tahap Empathize
+Dari pengalaman saya ikut kelas dan mengobrol singkat dengan seorang asisten praktikum di kampus, kendala yang paling sering terjadi bukan saat mahasiswa mengerjakan kuis, tetapi sesudah kuis dikumpulkan. Asisten sering perlu waktu tambahan hanya untuk menyortir kertas atau catatan nilai agar tahu siapa yang harus dipanggil remedial duluan, serta sering kewalahan saat ada mahasiswa yang datang menanyakan nilainya berdasarkan NIM di antara puluhan data lain.
 
-Rencana fitur yang akan dibangun:
-1. **Input dan validasi data nilai:** Pengguna memasukkan ID/NIM (harus unik), nama mahasiswa, dan nilai (`0.0`–`100.0`). Setelah valid, sistem akan langsung menentukan grade (`A`–`E`) dan status kelulusan (`Lulus` jika nilai `>= 75.0`, `Remedial` jika `< 75.0`).
-2. **Tampilan daftar dan rekap dalam satu layar:** Daripada memisah menu tabel dan menu statistik, keduanya akan digabung dalam satu menu agar pengguna bisa langsung melihat tabel nilai sekaligus ringkasan kelas (total peserta, rata-rata, nilai tertinggi & terendah, serta jumlah dan persentase kelulusan/remedial).
-3. **Pengurutan nilai:** Pengguna dapat mengurutkan data berdasarkan nilai dari tertinggi ke terendah (*descending*) untuk melihat peringkat, atau dari terendah ke tertinggi (*ascending*) untuk melihat daftar remedial, lalu hasilnya langsung ditampilkan bersama rekapnya.
-4. **Pencarian data berdasarkan ID:** Pengguna dapat mencari data satu mahasiswa memakai ID/NIM untuk melihat detail nilai, grade, dan statusnya.
+## 4. Solusi dan Manfaat
+Untuk membantu masalah itu, saya membuat program pencatat nilai kuis harian berbasis terminal memakai bahasa C di berkas `src/main.c`. Pengguna cukup memasukkan ID/NIM, nama, dan nilai angka dari `0` sampai `100`. Program langsung otomatis menentukan grade huruf (`A` sampai `E`) dan status (`Lulus` atau `Remedial`). Setelah itu, pengguna bisa langsung melihat tabel daftar nilai sekaligus rekap kelas dalam satu layar, mengurutkan nilai dari terbesar atau terkecil, dan mencari data mahasiswa lewat ID.
 
-## Ruang Lingkup dan Batasan
-Supaya pengerjaannya tetap terarah dan sesuai cakupan materi Algoritma dan Pemrograman C, proyek ini dibatasi sejak awal sebagai berikut:
-- Penyimpanan data dilakukan di memori sementara (*in-memory*) memakai `array of struct` dengan kapasitas maksimal **50 mahasiswa**.
-- Nilai KKM ditetapkan tetap sebesar **`75.0`**.
-- Program hanya mengelola 1 daftar nilai aktif dalam satu kali jalan dan selalu dimulai dari `0` data (tanpa fitur muat data contoh otomatis di menu, tanpa GUI, dan tanpa database).
-- Data simulasi untuk keperluan demo nantinya disiapkan di berkas terpisah agar bisa diinput secara manual saat pengujian.
+## 5. Batasan
+Supaya pengerjaan tugas ini realistis dan sesuai materi yang baru saya pelajari sampai perulangan (looping), beberapa hal sengaja saya batasi:
+- Data hanya disimpan sementara di memori selama program berjalan, belum disimpan ke file permanen.
+- Kapasitas maksimal dibatasi 50 data mahasiswa.
+- Nilai batas lulus (KKM) dibuat tetap `75.0`.
+- Program selalu mulai dari `0` data tanpa tombol muat data contoh otomatis. Data contoh disiapkan terpisah di `data/contoh-data.txt` untuk diinput manual saat demo.
+- Tampilan dibuat khusus di terminal saja tanpa jendela grafis.
+
+## Rencana Singkat Data dan Cara Kerja
+Data mahasiswa akan disimpan dalam array dari `struct Siswa` berkapasitas 50. Untuk mengurutkan nilai saya memakai cara tukar posisi berulang (*Bubble Sort*), sedangkan untuk mencari data berdasarkan ID saya memakai pengecekan satu per satu dari awal sampai akhir (*Linear Search*).

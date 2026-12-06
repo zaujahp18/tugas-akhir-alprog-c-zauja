@@ -1,22 +1,31 @@
-# Rancangan Sistem
+# Rancangan Program
 
-Dokumen ini menjadi acuan sebelum penulisan kode di folder `src/` dimulai.
+## 1. Langkah Kerja Program (Pseudocode Sederhana)
+Alur awal program juga sudah saya gambarkan pada berkas `docs/flowchart-main.png`. Secara sederhana, langkah kerja program di `src/main.c` adalah sebagai berikut:
 
-## Rencana Struktur Berkas
-Agar alur tampilan menu tidak menumpuk bersama logika pengolahan data, kode program direncanakan terpisah ke dalam tiga berkas di folder `src/`:
-- `src/main.c` — Titik masuk program (`main`), deklarasi array data siswa, serta loop menu utama.
-- `src/fitur.h` — Konstanta batas kapasitas dan KKM, definisi `struct Siswa`, serta prototipe fungsi.
-- `src/fitur.c` — Implementasi fungsi validasi input dan seluruh logika fitur.
+```text
+Mulai
+Siapkan array data[50] dan jumlah = 0
+Ulangi selama pilihan != 0:
+    Tampilkan jumlah data tersimpan (jumlah / 50) dan menu 0 sampai 4
+    Baca angka pilihan dari pengguna
+    Jika input bukan angka:
+        Tampilkan pesan input salah, buang sisa ketikan, ulangi menu
+    Jika pilihan == 1: jalankan tambahData
+    Jika pilihan == 2: jalankan tampilkanData
+    Jika pilihan == 3:
+        Jika jumlah == 0: tampilkan pesan belum ada data
+        Selain itu: minta pilih urutan (1 atau 2), lalu jalankan urutkanData
+    Jika pilihan == 4: jalankan cariData
+    Jika pilihan == 0: tampilkan pesan selesai dan keluar dari perulangan
+    Selain angka 0 sampai 4: tampilkan pesan menu tidak ada
+Selesai
+```
 
-Untuk keperluan uji coba dan demo manual, nantinya juga disiapkan berkas `data/contoh-data.txt` yang berisi 5 data simulasi.
-
-## Rancangan Struktur Data
-Data mahasiswa akan disimpan menggunakan `array of struct` dengan rancangan struktur sebagai berikut:
+## 2. Bentuk Struct Data
+Di dalam `src/main.c`, saya memakai `MAX_DATA = 50`, `KKM = 75.0f`, dan `struct Siswa`:
 
 ```c
-#define MAX_SISWA 50
-#define KKM 75.0f
-
 typedef struct {
     char id[15];
     char nama[50];
@@ -26,26 +35,25 @@ typedef struct {
 } Siswa;
 ```
 
-## Pembagian Fungsi yang Direncanakan
-1. **Helper pembacaan input (`bacaInt`, `bacaFloat`, `bacaTeks`)**
-   Input akan dibaca per baris memakai `fgets` (bukan `scanf` langsung) lalu dicek dengan `sscanf` atau pengecekan panjang karakter. Tujuannya supaya program tidak mengalami *infinite loop* saat pengguna salah mengetik huruf pada input angka.
-2. **`cariIndexByID(const Siswa data[], int n, const char *id)`**
-   Menggunakan algoritma *Linear Search* untuk mencari posisi data berdasarkan `id`. Fungsi ini dirancang agar bisa dipakai ulang di dua fitur sekaligus: mengecek ID duplikat saat tambah data dan mencari data mahasiswa.
-3. **`isiStatusGrade(Siswa *s)`**
-   Mengisi kolom `grade` dan `status` secara otomatis dari `nilai`:
-   - `A` (`>= 85`), `B` (`>= 75`), `C` (`>= 65`), `D` (`>= 50`), `E` (`< 50`)
-   - `Lulus` (`>= 75.0`), `Remedial` (`< 75.0`)
-4. **`tambahData(Siswa data[], int *n)`**
-   Mengecek kapasitas array (`*n >= MAX_SISWA`), memastikan ID belum terdaftar melalui `cariIndexByID`, memvalidasi nama tidak kosong, memvalidasi nilai di rentang `0.0`–`100.0`, lalu mengisi grade/status otomatis.
-5. **`tampilkanRingkasanNilai(const Siswa data[], int n)`**
-   Jika `n == 0`, program menampilkan informasi bahwa data masih kosong. Jika sudah ada data, fungsi mencetak tabel daftar nilai (`No`, `ID`, `Nama`, `Nilai`, `Grade`, `Status`) diikuti langsung oleh rekap kelas (total, rata-rata, nilai tertinggi & terendah, serta jumlah/persentase Lulus dan Remedial).
-6. **`urutkanNilai(Siswa data[], int n, int descending)`**
-   Mengurutkan array berdasarkan `nilai` menggunakan algoritma *Bubble Sort* sesuai arah yang dipilih (`1` = Descending, `2` = Ascending), lalu langsung memanggil `tampilkanRingkasanNilai`.
-7. **`cariSiswa(const Siswa data[], int n)`**
-   Meminta input ID/NIM, mencarinya lewat `cariIndexByID`, lalu menampilkan detail mahasiswa jika ditemukan atau pesan pemberitahuan jika tidak ditemukan.
+Alasan saya memilih isi struct seperti itu:
+- `id[15]`: untuk menyimpan NIM/ID mahasiswa yang berupa gabungan huruf dan angka.
+- `nama[50]`: cukup panjang untuk menampung nama lengkap mahasiswa beserta spasi.
+- `nilai`: memakai `float` supaya bisa menampung nilai desimal seperti `68.5` atau `92.5`.
+- `grade[3]`: untuk menyimpan huruf nilai (`A`, `B`, `C`, `D`, atau `E`).
+- `status[12]`: untuk menyimpan tulisan `Lulus` atau `Remedial`.
 
-## Rancangan Alur Program dan Antarmuka Menu
-Program dimulai dari kondisi kosong (`n = 0`) dan menjalankan loop `do-while` hingga pengguna memilih `0`:
+## 3. Daftar Fungsi di `src/main.c`
+Semua kode saya taruh di satu file `src/main.c` dengan pembagian fungsi di luar `main`:
+1. `buangEnter`: membuang sisa ketikan atau tombol enter di belakang input supaya input berikutnya tidak langsung terlewat.
+2. `bacaTeks`: membaca teks dari keyboard memakai `fgets` dan menghapus tanda enter di akhir kata.
+3. `cariPosisiID`: mengecek posisi data berdasarkan `id` dari indeks pertama sampai terakhir (*Linear Search*). Dipakai oleh `tambahData` (cek ID kembar) dan `cariData`.
+4. `isiGradeStatus`: mengisi huruf grade (`A` mulai 85, `B` mulai 75, `C` mulai 65, `D` mulai 50, `E` di bawah 50) dan status (`Lulus` jika nilai >= 75.0, `Remedial` jika di bawah 75.0).
+5. `tambahData`: mengecek apakah data sudah penuh (50), mengecek ID tidak kosong dan tidak kembar, mengecek nama tidak kosong, mengecek nilai antara 0 sampai 100, lalu menyimpan data baru.
+6. `tampilkanData`: memberi tahu jika data masih kosong, atau mencetak tabel daftar nilai sekaligus rekap kelas (jumlah mahasiswa, rata-rata, nilai tertinggi & terendah beserta namanya, serta jumlah dan persentase yang lulus dan remedial).
+7. `urutkanData`: mengurutkan data berdasarkan nilai memakai *Bubble Sort* (pilihan `1` dari nilai terbesar ke terkecil, pilihan `2` dari terkecil ke terbesar), lalu langsung memanggil `tampilkanData`.
+8. `cariData`: meminta ID/NIM dari pengguna, memanggil `cariPosisiID`, lalu menampilkan rincian data jika ketemu atau pesan tidak ditemukan jika tidak ada.
+
+## 4. Tampilan Menu di Terminal
 
 ```text
 =============================================
@@ -54,17 +62,15 @@ Program dimulai dari kondisi kosong (`n = 0`) dan menjalankan loop `do-while` hi
 Data tersimpan: 0 / 50 | KKM: 75.0
 ---------------------------------------------
 [1] Tambah Data Nilai
-[2] Tampilkan Daftar & Rekap Nilai
-[3] Urutkan Nilai (Peringkat / Remedial)
-[4] Cari Mahasiswa (berdasarkan ID)
+[2] Tampilkan Daftar dan Rekap Nilai
+[3] Urutkan Nilai
+[4] Cari Mahasiswa
 [0] Keluar
 ---------------------------------------------
-Pilih menu [0-4]: _
+Pilih menu [0-4]:
 ```
 
-Alur eksekusi per pilihan:
-- Pilihan `1` menjalankan proses tambah data.
-- Pilihan `2` langsung menampilkan tabel daftar nilai beserta rekap kelas dalam satu layar.
-- Pilihan `3` meminta pilihan urutan (`1` tertinggi ke terendah atau `2` terendah ke tertinggi), mengurutkan data, lalu menampilkan hasil tabel dan rekapnya.
-- Pilihan `4` meminta ID/NIM dan menampilkan detail mahasiswa yang cocok.
-- Pilihan `0` mengakhiri loop dan menutup program, sedangkan input di luar `0`–`4` atau non-angka ditolak tanpa menghentikan program secara paksa.
+## 5. Kesulitan yang Dialami dan Cara Mengatasinya
+Kesulitan pertama yang saya alami sebagai pemula adalah saat mengetik huruf di bagian angka atau saat menekan tombol enter sesudah `scanf`, menu di terminal jadi melompat atau berulang terus tanpa berhenti. Masalah ini saya atasi dengan membuat fungsi `buangEnter` untuk membuang sisa ketikan dan memakai `bacaTeks` dengan `fgets` untuk input teks.
+
+Kesulitan kedua adalah soal pemisahan file. Awalnya saya sempat mencoba memisah kode ke file `fitur.h` dan `fitur.c` serta memakai pointer (`*` dan `->`), tetapi bagi saya yang baru belajar sampai materi looping, cara itu terasa terlalu rumit. Akhirnya seluruh kode saya satukan di `src/main.c` dan fungsinya dibuat mengembalikan nilai biasa tanpa pointer supaya lebih mudah saya baca dan jelaskan.

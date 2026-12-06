@@ -1,27 +1,16 @@
 # Pengujian Program
 
-Pengujian dilakukan untuk memastikan kode yang telah diimplementasikan pada `src/` berjalan sesuai rencana pada [rancangan.md](rancangan.md).
+Program `src/main.c` sudah dicek kompilasinya memakai `gcc -Wall -Wextra -Werror src/main.c` dan berhasil tanpa peringatan atau error.
 
-## Lingkungan Pengujian
-- **Kompilator:** `gcc` (MinGW-W64 16.2.0) dengan perintah:
-  ```bash
-  gcc -Wall -Wextra -Werror src/main.c src/fitur.c -o build/test.exe
-  ```
-  Seluruh tahap kompilasi (`Tahap 1` sampai `Tahap 4`) selesai dengan status bersih tanpa *warning* maupun *error*.
-- **Catatan Eksekusi pada Perangkat Windows:** Pada laptop Windows yang digunakan, file `.exe` lokal tidak dapat dijalankan langsung dari PowerShell/CMD karena diblokir oleh kebijakan *Device Guard / Application Control*. Oleh karena itu, pengujian interaktif secara langsung dilakukan melalui lingkungan non-Win32 seperti GitHub Codespaces atau OnlineGDB tanpa mengubah pengaturan keamanan laptop.
-- **Data Uji:** Menggunakan 5 data simulasi di [contoh-data.txt](../data/contoh-data.txt) (`M001` sampai `M005`).
+Pada laptop Windows yang saya pakai, file `.exe` hasil compile diblokir oleh kebijakan keamanan laptop (*Device Guard / Application Control*) sehingga tidak bisa dijalankan langsung lewat PowerShell atau CMD. Selain itu, saat sempat dicoba di terminal web GitHub Codespaces, tombol `Enter` di browser sempat terhapus/terganggu oleh input browser sehingga disarankan memakai `Ctrl + J` atau OnlineGDB. Karena kendala di laptop tersebut, pada versi akhir `src/main.c` yang sudah disederhanakan ke satu file tanpa pointer, pemeriksaan langsung di laptop baru sampai tahap compile bersih, sedangkan rincian skenario uji disiapkan untuk dijalankan di OnlineGDB atau Codespaces memakai 5 data dari `data/contoh-data.txt`.
 
-## Rencana dan Kasus Uji (6 Skenario)
+## Tabel Kasus Uji
 
-| No | Skenario Uji | Masukan / Kondisi | Hasil yang Diharapkan |
-| :-: | :--- | :--- | :--- |
-| 1 | Data masih kosong (`n = 0`) | Program baru dibuka (`0 / 50`), pilih menu `[2]`, `[3]`, atau `[4]`. | Menampilkan pesan `Belum ada data tersimpan.` dan kembali ke menu utama. |
-| 2 | Input normal & tampilkan rekap | Input 5 data dari `data/contoh-data.txt` lewat `[1]`, lalu pilih `[2]`. | Grade dan status terisi otomatis. Menu `[2]` menampilkan 5 baris tabel dan rekap: rata-rata `74.00`, tertinggi `92.50 (Dewi Anggraini)`, terendah `45.00 (Eka Saputra)`, lulus `3 orang (60.0%)`, remedial `2 orang (40.0%)`. |
-| 3 | Cari ID yang tersedia | Pilih `[4]`, masukkan ID `M003`. | Menampilkan detail `M003` (`Citra Lestari`, nilai `76.00`, grade `B`, status `Lulus`). |
-| 4 | Cari ID yang tidak tersedia | Pilih `[4]`, masukkan ID `M999`. | Menampilkan pesan `Data dengan ID 'M999' tidak ditemukan.` |
-| 5 | Pengurutan dari data acak | Pilih `[3]` opsi `1` (Descending), lalu ulangi `[3]` opsi `2` (Ascending). | Opsi `1` mengurutkan `92.5` → `45.0`; opsi `2` mengurutkan `45.0` → `92.5`, dan langsung menampilkan tabel beserta rekap. |
-| 6 | Validasi input salah & batas penuh | Menu `9` atau `x`; nilai `-10`, `105`, atau `abc`; ID duplikat `M001`; atau tambah data ke-51 saat array penuh (`50`). | Semua input salah ditolak dengan pesan jelas tanpa *crash* atau *infinite loop*; input ke-51 ditolak dengan pesan kapasitas penuh. |
-
-## Ringkasan Hasil Pemeriksaan
-- Kompilasi seluruh modul (`main.c` dan `fitur.c`) dengan `-Wall -Wextra -Werror` lulus tanpa peringatan.
-- Mekanisme pembacaan input melalui `fgets` + `sscanf` dan pembersihan sisa baris memastikan program tetap stabil ketika menerima input non-angka maupun teks yang melebihi batas panjang field.
+| No. | Skenario / input | Hasil diharapkan | Hasil aktual | Status | Catatan |
+| :---: | :--- | :--- | :--- | :---: | :--- |
+| 1 | Data masih kosong (`0 / 50`), pilih menu `2`, `3`, atau `4` | Muncul pesan `Belum ada data tersimpan.` dan kembali ke menu utama | Sesuai alur kode `if (jumlah == 0)` di `tampilkanData`, menu `3`, dan `cariData`; belum dijalankan langsung pada versi `.exe` terakhir di laptop | Menunggu uji jalan di OnlineGDB/Codespaces | Kompilasi `src/main.c` lulus tanpa error; eksekusi `.exe` diblokir Device Guard laptop |
+| 2 | Tambah 5 data contoh dari `data/contoh-data.txt` (`M001` 88.0, `M002` 68.5, `M003` 76.0, `M004` 92.5, `M005` 45.0), lalu pilih menu `2` | Semua data masuk dengan grade dan status otomatis, lalu menu `2` menampilkan 5 baris tabel dan rekap: rata-rata `74.00`, tertinggi `92.50 (Dewi Anggraini)`, terendah `45.00 (Eka Saputra)`, lulus `3 orang (60.0%)`, remedial `2 orang (40.0%)` | Sesuai perhitungan di `isiGradeStatus` dan `tampilkanData`; pada versi awal sebelum disederhanakan pernah diuji dengan angka yang sama, untuk versi `src/main.c` terbaru belum di-run langsung di laptop | Menunggu uji jalan di OnlineGDB/Codespaces | Perlu uji input manual 5 data dari `data/contoh-data.txt` saat demo |
+| 3 | Cari ID yang ada: pilih menu `4`, masukkan `M003` | Muncul rincian `M003`, `Citra Lestari`, `76.00`, `B`, `Lulus` | Sesuai fungsi `cariData` dan `cariPosisiID`; belum dijalankan ulang di versi `.exe` lokal karena blokir Device Guard | Menunggu uji jalan di OnlineGDB/Codespaces | Dicek dari kode `cariPosisiID` memakai `strcmp` |
+| 4 | Cari ID yang tidak ada: pilih menu `4`, masukkan `M999` | Muncul pesan `Data dengan ID 'M999' tidak ditemukan.` | Sesuai kondisi `if (posisi == -1)` pada `cariData`; belum dijalankan ulang di versi `.exe` lokal | Menunggu uji jalan di OnlineGDB/Codespaces | Dicek dari kode `cariData` |
+| 5 | Urutkan nilai dari urutan acak: pilih menu `3` lalu pilih `1` (terbesar ke terkecil), lalu ulangi menu `3` pilihan `2` (terkecil ke terbesar) | Pilihan `1` mengurutkan `92.5` sampai `45.0`, pilihan `2` mengurutkan `45.0` sampai `92.5`, dan langsung menampilkan tabel beserta rekap | Sesuai perulangan Bubble Sort di `urutkanData` dan pemanggilan `tampilkanData`; belum dijalankan ulang di versi `.exe` lokal | Menunggu uji jalan di OnlineGDB/Codespaces | `urutkanData` sudah memakai `if-else` biasa |
+| 6 | Input salah: menu `9`, menu huruf `x`, nilai `-10`, nilai `105`, ID kembar `M001`, atau data ke-51 saat penuh (`50`) | Semua input salah ditolak dengan pesan jelas tanpa program macet atau keluar paksa; input ke-51 ditolak dengan pesan `Data sudah penuh!` | Sesuai validasi `scanf`, `buangEnter`, `bacaTeks`, `cariPosisiID`, dan batas `MAX_DATA`; belum dijalankan ulang di versi `.exe` lokal | Menunggu uji jalan di OnlineGDB/Codespaces | `buangEnter` mencegah loop tak terbatas jika user mengetik huruf pada input angka |
