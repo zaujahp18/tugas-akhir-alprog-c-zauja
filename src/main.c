@@ -15,6 +15,29 @@ static void tampilkanMenu(int jumlahData) {
     printf("---------------------------------------------\n");
 }
 
+static void prosesUrutkan(Siswa data[], int n) {
+    if (n == 0) {
+        printf("\nBelum ada data tersimpan.\n");
+        return;
+    }
+
+    int opsi;
+    printf("\nPilih urutan nilai:\n");
+    printf("[1] Tertinggi ke Terendah (Descending)\n");
+    printf("[2] Terendah ke Tertinggi (Ascending)\n");
+
+    int st = bacaInt("Pilih opsi [1-2]: ", &opsi);
+    if (st == 0) {
+        return;
+    }
+    if (st != 1 || (opsi != 1 && opsi != 2)) {
+        printf("Pilihan urutan tidak valid.\n");
+        return;
+    }
+
+    urutkanNilai(data, n, opsi == 1);
+}
+
 int main(void) {
     Siswa data[MAX_SISWA];
     int n = 0;
@@ -41,10 +64,10 @@ int main(void) {
                 tampilkanRingkasanNilai(data, n);
                 break;
             case 3:
-                printf("\n[Info] Fitur Urutkan Nilai belum diimplementasikan.\n");
+                prosesUrutkan(data, n);
                 break;
             case 4:
-                printf("\n[Info] Fitur Cari Mahasiswa belum diimplementasikan.\n");
+                cariSiswa(data, n);
                 break;
             case 0:
                 printf("\nTerima kasih. Program selesai.\n");

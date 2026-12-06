@@ -1,0 +1,8 @@
+# 5 Data Contoh untuk Demonstrasi (Input Manual via Menu [1])
+# Format per entri: ID/NIM | Nama | Nilai
+
+1. M001 | Andi Pratama  | 88.0
+2. M002 | Budi Santoso  | 68.5
+3. M003 | Citra Lestari | 76.0
+4. M004 | Dewi Anggraini| 92.5
+5. M005 | Eka Saputra   | 45.0

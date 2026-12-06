@@ -204,3 +204,57 @@ void tampilkanRingkasanNilai(const Siswa data[], int n) {
     printf("- Lulus (KKM %.0f)  : %d orang (%.1f%%)\n", KKM, jumlahLulus, persenLulus);
     printf("- Remedial (< %.0f) : %d orang (%.1f%%)\n", KKM, jumlahRemedial, persenRemedial);
 }
+
+void urutkanNilai(Siswa data[], int n, int descending) {
+    if (n == 0) {
+        printf("\nBelum ada data tersimpan.\n");
+        return;
+    }
+
+    for (int i = 0; i < n - 1; i++) {
+        int adaSwap = 0;
+        for (int j = 0; j < n - 1 - i; j++) {
+            int perluSwap = descending
+                                ? (data[j].nilai < data[j + 1].nilai)
+                                : (data[j].nilai > data[j + 1].nilai);
+            if (perluSwap) {
+                Siswa temp = data[j];
+                data[j] = data[j + 1];
+                data[j + 1] = temp;
+                adaSwap = 1;
+            }
+        }
+        if (!adaSwap) {
+            break;
+        }
+    }
+
+    printf("\nData berhasil diurutkan (%s).\n",
+           descending ? "Tertinggi ke Terendah" : "Terendah ke Tertinggi");
+    tampilkanRingkasanNilai(data, n);
+}
+
+void cariSiswa(const Siswa data[], int n) {
+    if (n == 0) {
+        printf("\nBelum ada data tersimpan.\n");
+        return;
+    }
+
+    char idCari[15];
+    if (!bacaTeks("\nMasukkan ID/NIM yang dicari: ", idCari, sizeof(idCari))) {
+        return;
+    }
+
+    int idx = cariIndexByID(data, n, idCari);
+    if (idx == -1) {
+        printf("Data dengan ID '%s' tidak ditemukan.\n", idCari);
+        return;
+    }
+
+    printf("\n--- Detail Mahasiswa ---\n");
+    printf("ID     : %s\n", data[idx].id);
+    printf("Nama   : %s\n", data[idx].nama);
+    printf("Nilai  : %.2f\n", data[idx].nilai);
+    printf("Grade  : %s\n", data[idx].grade);
+    printf("Status : %s\n", data[idx].status);
+}

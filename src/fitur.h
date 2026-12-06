@@ -22,5 +22,7 @@ int cariIndexByID(const Siswa data[], int n, const char *id);
 void isiStatusGrade(Siswa *s);
 void tambahData(Siswa data[], int *n);
 void tampilkanRingkasanNilai(const Siswa data[], int n);
+void urutkanNilai(Siswa data[], int n, int descending);
+void cariSiswa(const Siswa data[], int n);
 
 #endif
