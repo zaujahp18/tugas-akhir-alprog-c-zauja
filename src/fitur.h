@@ -17,9 +17,10 @@ int bacaInt(const char *prompt, int *hasil);
 int bacaFloat(const char *prompt, float *hasil);
 int bacaTeks(const char *prompt, char *tujuan, int maxLen);
 
-/* Fungsi fitur Tahap 2 */
+/* Fungsi fitur */
 int cariIndexByID(const Siswa data[], int n, const char *id);
 void isiStatusGrade(Siswa *s);
 void tambahData(Siswa data[], int *n);
+void tampilkanRingkasanNilai(const Siswa data[], int n);
 
 #endif

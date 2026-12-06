@@ -157,3 +157,50 @@ void tambahData(Siswa data[], int *n) {
     printf("Data berhasil ditambahkan: %s (%s) | Grade %s | %s\n",
            baru.nama, baru.id, baru.grade, baru.status);
 }
+
+void tampilkanRingkasanNilai(const Siswa data[], int n) {
+    if (n == 0) {
+        printf("\nBelum ada data tersimpan.\n");
+        return;
+    }
+
+    float total = 0.0f;
+    int idxMax = 0;
+    int idxMin = 0;
+    int jumlahLulus = 0;
+
+    printf("\n%-3s | %-10s | %-20s | %5s | %-5s | %-8s\n",
+           "No", "ID", "Nama", "Nilai", "Grade", "Status");
+    printf("-----------------------------------------------------------------\n");
+
+    for (int i = 0; i < n; i++) {
+        printf("%-3d | %-10s | %-20.20s | %5.1f | %-5s | %-8s\n",
+               i + 1, data[i].id, data[i].nama, data[i].nilai,
+               data[i].grade, data[i].status);
+
+        total += data[i].nilai;
+        if (data[i].nilai > data[idxMax].nilai) {
+            idxMax = i;
+        }
+        if (data[i].nilai < data[idxMin].nilai) {
+            idxMin = i;
+        }
+        if (data[i].nilai >= KKM) {
+            jumlahLulus++;
+        }
+    }
+
+    int jumlahRemedial = n - jumlahLulus;
+    float rataRata = total / n;
+    float persenLulus = (jumlahLulus * 100.0f) / n;
+    float persenRemedial = (jumlahRemedial * 100.0f) / n;
+
+    printf("-----------------------------------------------------------------\n");
+    printf("REKAP KELAS:\n");
+    printf("- Total Mahasiswa : %d\n", n);
+    printf("- Rata-rata Nilai : %.2f\n", rataRata);
+    printf("- Nilai Tertinggi : %.2f (%s)\n", data[idxMax].nilai, data[idxMax].nama);
+    printf("- Nilai Terendah  : %.2f (%s)\n", data[idxMin].nilai, data[idxMin].nama);
+    printf("- Lulus (KKM %.0f)  : %d orang (%.1f%%)\n", KKM, jumlahLulus, persenLulus);
+    printf("- Remedial (< %.0f) : %d orang (%.1f%%)\n", KKM, jumlahRemedial, persenRemedial);
+}

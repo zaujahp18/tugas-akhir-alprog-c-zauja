@@ -38,7 +38,7 @@ int main(void) {
                 tambahData(data, &n);
                 break;
             case 2:
-                printf("\n[Info] Fitur Tampilkan Daftar & Rekap Nilai belum diimplementasikan.\n");
+                tampilkanRingkasanNilai(data, n);
                 break;
             case 3:
                 printf("\n[Info] Fitur Urutkan Nilai belum diimplementasikan.\n");
