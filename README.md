@@ -56,7 +56,7 @@
   - Lulus (KKM 75)  : 3 orang (60.0%)
   - Remedial (< 75) : 2 orang (40.0%)
   
-  
+  ```
 
 ## 5. Tautan Berkas Dokumentasi dan Kode
 - Kode Program: [src/main.c](src/main.c)
