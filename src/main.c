@@ -1,175 +1,211 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAX_DATA 50
-#define KKM 75.0f
-
-typedef struct {
+struct Siswa
+{
     char id[15];
     char nama[50];
     float nilai;
-    char grade[3];
-    char status[12];
-} Siswa;
+    char grade;
+    int lulus;
+};
 
-void buangEnter(void) {
-    int huruf;
-    while ((huruf = getchar()) != '\n' && huruf != EOF) {
-    }
+void buangEnter()
+{
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
 }
 
-int bacaTeks(char teks[], int ukuran) {
-    int panjang;
-    int adaEnter = 0;
-
-    if (fgets(teks, ukuran, stdin) == NULL) {
-        return 0;
-    }
-
-    panjang = strlen(teks);
-    if (panjang > 0 && teks[panjang - 1] == '\n') {
-        adaEnter = 1;
-        teks[panjang - 1] = '\0';
-        panjang--;
-    }
-    if (panjang > 0 && teks[panjang - 1] == '\r') {
-        teks[panjang - 1] = '\0';
-    }
-    if (adaEnter == 0) {
-        buangEnter();
-    }
-
-    return 1;
-}
-
-int cariPosisiID(Siswa data[], int jumlah, char idCari[]) {
-    int i;
-    for (i = 0; i < jumlah; i++) {
-        if (strcmp(data[i].id, idCari) == 0) {
+int cariPosisiID(struct Siswa data[], int jumlah, char idCari[])
+{
+    for (int i = 0; i < jumlah; i++)
+    {
+        if (strcmp(data[i].id, idCari) == 0)
+        {
             return i;
         }
     }
     return -1;
 }
 
-Siswa isiGradeStatus(Siswa s) {
-    if (s.nilai >= 85.0f) {
-        strcpy(s.grade, "A");
-    } else if (s.nilai >= 75.0f) {
-        strcpy(s.grade, "B");
-    } else if (s.nilai >= 65.0f) {
-        strcpy(s.grade, "C");
-    } else if (s.nilai >= 50.0f) {
-        strcpy(s.grade, "D");
-    } else {
-        strcpy(s.grade, "E");
+char hitungGrade(float nilai)
+{
+    if (nilai >= 85)
+    {
+        return 'A';
     }
-
-    if (s.nilai >= KKM) {
-        strcpy(s.status, "Lulus");
-    } else {
-        strcpy(s.status, "Remedial");
+    else if (nilai >= 75)
+    {
+        return 'B';
     }
-
-    return s;
+    else if (nilai >= 65)
+    {
+        return 'C';
+    }
+    else if (nilai >= 50)
+    {
+        return 'D';
+    }
+    else
+    {
+        return 'E';
+    }
 }
 
-int tambahData(Siswa data[], int jumlah) {
-    if (jumlah >= MAX_DATA) {
-        printf("\nData sudah penuh! Maksimal %d mahasiswa.\n", MAX_DATA);
+int tambahData(struct Siswa data[], int jumlah, float kkm)
+{
+    if (jumlah >= 50)
+    {
+        printf("\nData sudah penuh! Maksimal 50 mahasiswa.\n");
         return jumlah;
     }
 
-    Siswa baru;
+    struct Siswa baru;
     int sudahBenar = 0;
 
     printf("\n--- Tambah Data Nilai ---\n");
 
-    while (sudahBenar == 0) {
+    while (sudahBenar == 0)
+    {
         printf("Masukkan ID/NIM : ");
-        if (bacaTeks(baru.id, sizeof(baru.id)) == 0) {
-            return jumlah;
-        }
-
-        if (strlen(baru.id) == 0) {
-            printf("ID tidak boleh kosong.\n");
-        } else if (cariPosisiID(data, jumlah, baru.id) != -1) {
-            printf("ID '%s' sudah ada! Pakai ID lain.\n", baru.id);
-        } else {
-            sudahBenar = 1;
-        }
-    }
-
-    sudahBenar = 0;
-    while (sudahBenar == 0) {
-        printf("Masukkan Nama   : ");
-        if (bacaTeks(baru.nama, sizeof(baru.nama)) == 0) {
-            return jumlah;
-        }
-
-        if (strlen(baru.nama) == 0) {
-            printf("Nama tidak boleh kosong.\n");
-        } else {
-            sudahBenar = 1;
-        }
-    }
-
-    sudahBenar = 0;
-    while (sudahBenar == 0) {
-        printf("Masukkan Nilai (0 - 100): ");
-        int cek = scanf("%f", &baru.nilai);
-        if (cek == EOF) {
+        int cekID = scanf("%14s", baru.id);
+        if (cekID == EOF)
+        {
             return jumlah;
         }
         buangEnter();
 
-        if (cek != 1 || baru.nilai < 0.0f || baru.nilai > 100.0f) {
-            printf("Nilai salah! Masukkan angka 0 sampai 100.\n");
-        } else {
+        if (cariPosisiID(data, jumlah, baru.id) != -1)
+        {
+            printf("ID '%s' sudah ada! Pakai ID lain.\n", baru.id);
+        }
+        else
+        {
             sudahBenar = 1;
         }
     }
 
-    baru = isiGradeStatus(baru);
+    sudahBenar = 0;
+    while (sudahBenar == 0)
+    {
+        printf("Masukkan Nama   : ");
+        if (fgets(baru.nama, 50, stdin) == NULL)
+        {
+            return jumlah;
+        }
+
+        int ketemuEnter = 0;
+        for (int i = 0; baru.nama[i] != '\0'; i++)
+        {
+            if (baru.nama[i] == '\n' || baru.nama[i] == '\r')
+            {
+                baru.nama[i] = '\0';
+                ketemuEnter = 1;
+            }
+        }
+        if (ketemuEnter == 0)
+        {
+            buangEnter();
+        }
+
+        if (baru.nama[0] == '\0')
+        {
+            printf("Nama tidak boleh kosong.\n");
+        }
+        else
+        {
+            sudahBenar = 1;
+        }
+    }
+
+    sudahBenar = 0;
+    while (sudahBenar == 0)
+    {
+        printf("Masukkan Nilai (0 - 100): ");
+        int cekNilai = scanf("%f", &baru.nilai);
+        if (cekNilai == EOF)
+        {
+            return jumlah;
+        }
+        buangEnter();
+
+        if (cekNilai != 1 || baru.nilai < 0 || baru.nilai > 100)
+        {
+            printf("Nilai salah! Masukkan angka 0 sampai 100.\n");
+        }
+        else
+        {
+            sudahBenar = 1;
+        }
+    }
+
+    baru.grade = hitungGrade(baru.nilai);
+    if (baru.nilai >= kkm)
+    {
+        baru.lulus = 1;
+    }
+    else
+    {
+        baru.lulus = 0;
+    }
+
     data[jumlah] = baru;
     jumlah++;
 
-    printf("Data berhasil disimpan: %s (%s) | Grade %s | %s\n",
-           baru.nama, baru.id, baru.grade, baru.status);
+    if (baru.lulus == 1)
+    {
+        printf("Data berhasil disimpan: %s (%s) | Grade %c | Lulus\n",
+               baru.nama, baru.id, baru.grade);
+    }
+    else
+    {
+        printf("Data berhasil disimpan: %s (%s) | Grade %c | Remedial\n",
+               baru.nama, baru.id, baru.grade);
+    }
 
     return jumlah;
 }
 
-void tampilkanData(Siswa data[], int jumlah) {
-    if (jumlah == 0) {
+void tampilkanData(struct Siswa data[], int jumlah, float kkm)
+{
+    if (jumlah == 0)
+    {
         printf("\nBelum ada data tersimpan.\n");
         return;
     }
 
-    float totalNilai = 0.0f;
+    float totalNilai = 0;
     int posisiTertinggi = 0;
     int posisiTerendah = 0;
     int jumlahLulus = 0;
-    int i;
 
-    printf("\n%-3s | %-10s | %-20s | %5s | %-5s | %-8s\n",
-           "No", "ID", "Nama", "Nilai", "Grade", "Status");
+    printf("\nNo  | ID         | Nama                 | Nilai | Grade | Status\n");
     printf("-----------------------------------------------------------------\n");
 
-    for (i = 0; i < jumlah; i++) {
-        printf("%-3d | %-10s | %-20s | %5.1f | %-5s | %-8s\n",
-               i + 1, data[i].id, data[i].nama, data[i].nilai,
-               data[i].grade, data[i].status);
+    for (int i = 0; i < jumlah; i++)
+    {
+        printf("%-3d | %-10s | %-20s | %5.1f | %-5c | ",
+               i + 1, data[i].id, data[i].nama, data[i].nilai, data[i].grade);
 
-        totalNilai = totalNilai + data[i].nilai;
-        if (data[i].nilai > data[posisiTertinggi].nilai) {
+        if (data[i].lulus == 1)
+        {
+            printf("Lulus\n");
+            jumlahLulus++;
+        }
+        else
+        {
+            printf("Remedial\n");
+        }
+
+        totalNilai += data[i].nilai;
+
+        if (data[i].nilai > data[posisiTertinggi].nilai)
+        {
             posisiTertinggi = i;
         }
-        if (data[i].nilai < data[posisiTerendah].nilai) {
+        if (data[i].nilai < data[posisiTerendah].nilai)
+        {
             posisiTerendah = i;
-        }
-        if (data[i].nilai >= KKM) {
-            jumlahLulus++;
         }
     }
 
@@ -184,29 +220,37 @@ void tampilkanData(Siswa data[], int jumlah) {
     printf("- Rata-rata Nilai : %.2f\n", rataRata);
     printf("- Nilai Tertinggi : %.2f (%s)\n", data[posisiTertinggi].nilai, data[posisiTertinggi].nama);
     printf("- Nilai Terendah  : %.2f (%s)\n", data[posisiTerendah].nilai, data[posisiTerendah].nama);
-    printf("- Lulus (KKM %.0f)  : %d orang (%.1f%%)\n", KKM, jumlahLulus, persenLulus);
-    printf("- Remedial (< %.0f) : %d orang (%.1f%%)\n", KKM, jumlahRemedial, persenRemedial);
+    printf("- Lulus (KKM %.0f)  : %d orang (%.1f%%)\n", kkm, jumlahLulus, persenLulus);
+    printf("- Remedial (< %.0f) : %d orang (%.1f%%)\n", kkm, jumlahRemedial, persenRemedial);
 }
 
-void urutkanData(Siswa data[], int jumlah, int urutan) {
-    if (jumlah == 0) {
+void urutkanData(struct Siswa data[], int jumlah, int urutan, float kkm)
+{
+    if (jumlah == 0)
+    {
         printf("\nBelum ada data tersimpan.\n");
         return;
     }
 
-    int i, j;
-    Siswa tukar;
+    struct Siswa tukar;
 
-    for (i = 0; i < jumlah - 1; i++) {
-        for (j = 0; j < jumlah - 1 - i; j++) {
-            if (urutan == 1) {
-                if (data[j].nilai < data[j + 1].nilai) {
+    for (int i = 0; i < jumlah - 1; i++)
+    {
+        for (int j = 0; j < jumlah - 1 - i; j++)
+        {
+            if (urutan == 1)
+            {
+                if (data[j].nilai < data[j + 1].nilai)
+                {
                     tukar = data[j];
                     data[j] = data[j + 1];
                     data[j + 1] = tukar;
                 }
-            } else {
-                if (data[j].nilai > data[j + 1].nilai) {
+            }
+            else
+            {
+                if (data[j].nilai > data[j + 1].nilai)
+                {
                     tukar = data[j];
                     data[j] = data[j + 1];
                     data[j + 1] = tukar;
@@ -215,28 +259,38 @@ void urutkanData(Siswa data[], int jumlah, int urutan) {
         }
     }
 
-    if (urutan == 1) {
+    if (urutan == 1)
+    {
         printf("\nData diurutkan dari nilai terbesar ke terkecil.\n");
-    } else {
+    }
+    else
+    {
         printf("\nData diurutkan dari nilai terkecil ke terbesar.\n");
     }
-    tampilkanData(data, jumlah);
+
+    tampilkanData(data, jumlah, kkm);
 }
 
-void cariData(Siswa data[], int jumlah) {
-    if (jumlah == 0) {
+void cariData(struct Siswa data[], int jumlah)
+{
+    if (jumlah == 0)
+    {
         printf("\nBelum ada data tersimpan.\n");
         return;
     }
 
     char idCari[15];
     printf("\nMasukkan ID/NIM yang dicari: ");
-    if (bacaTeks(idCari, sizeof(idCari)) == 0) {
+    int cek = scanf("%14s", idCari);
+    if (cek == EOF)
+    {
         return;
     }
+    buangEnter();
 
     int posisi = cariPosisiID(data, jumlah, idCari);
-    if (posisi == -1) {
+    if (posisi == -1)
+    {
         printf("Data dengan ID '%s' tidak ditemukan.\n", idCari);
         return;
     }
@@ -245,21 +299,31 @@ void cariData(Siswa data[], int jumlah) {
     printf("ID     : %s\n", data[posisi].id);
     printf("Nama   : %s\n", data[posisi].nama);
     printf("Nilai  : %.2f\n", data[posisi].nilai);
-    printf("Grade  : %s\n", data[posisi].grade);
-    printf("Status : %s\n", data[posisi].status);
+    printf("Grade  : %c\n", data[posisi].grade);
+    if (data[posisi].lulus == 1)
+    {
+        printf("Status : Lulus\n");
+    }
+    else
+    {
+        printf("Status : Remedial\n");
+    }
 }
 
-int main(void) {
-    Siswa data[MAX_DATA];
+int main()
+{
+    struct Siswa data[50];
     int jumlah = 0;
+    float kkm = 75.0;
     int pilihan = -1;
     int urutan;
 
-    do {
+    do
+    {
         printf("\n=============================================\n");
         printf("   PENCATAT NILAI KUIS / LATIHAN HARIAN\n");
         printf("=============================================\n");
-        printf("Data tersimpan: %d / %d | KKM: %.1f\n", jumlah, MAX_DATA, KKM);
+        printf("Data tersimpan: %d / 50 | KKM: %.1f\n", jumlah, kkm);
         printf("---------------------------------------------\n");
         printf("[1] Tambah Data Nilai\n");
         printf("[2] Tampilkan Daftar dan Rekap Nilai\n");
@@ -270,44 +334,54 @@ int main(void) {
         printf("Pilih menu [0-4]: ");
 
         int cek = scanf("%d", &pilihan);
-        if (cek == EOF) {
+        if (cek == EOF)
+        {
             printf("\nInput selesai. Program ditutup.\n");
             break;
         }
         buangEnter();
 
-        if (cek != 1) {
+        if (cek != 1)
+        {
             printf("Input salah! Masukkan angka 0 sampai 4.\n");
             pilihan = -1;
             continue;
         }
 
-        switch (pilihan) {
+        switch (pilihan)
+        {
             case 1:
-                jumlah = tambahData(data, jumlah);
+                jumlah = tambahData(data, jumlah, kkm);
                 break;
             case 2:
-                tampilkanData(data, jumlah);
+                tampilkanData(data, jumlah, kkm);
                 break;
             case 3:
-                if (jumlah == 0) {
+                if (jumlah == 0)
+                {
                     printf("\nBelum ada data tersimpan.\n");
-                } else {
+                }
+                else
+                {
                     printf("\nPilih urutan nilai:\n");
                     printf("[1] Nilai Terbesar ke Terkecil\n");
                     printf("[2] Nilai Terkecil ke Terbesar\n");
                     printf("Pilih urutan [1-2]: ");
 
                     int cekUrutan = scanf("%d", &urutan);
-                    if (cekUrutan == EOF) {
+                    if (cekUrutan == EOF)
+                    {
                         break;
                     }
                     buangEnter();
 
-                    if (cekUrutan != 1 || (urutan != 1 && urutan != 2)) {
+                    if (cekUrutan != 1 || (urutan != 1 && urutan != 2))
+                    {
                         printf("Pilihan urutan salah.\n");
-                    } else {
-                        urutkanData(data, jumlah, urutan);
+                    }
+                    else
+                    {
+                        urutkanData(data, jumlah, urutan, kkm);
                     }
                 }
                 break;
