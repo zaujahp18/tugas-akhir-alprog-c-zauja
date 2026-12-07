@@ -1,6 +1,6 @@
 # Catatan Proses Pengerjaan
 
-#1. Tahap 1 - Usulan Masalah (2 - 3 Desember 2026)
+# 1. Tahap 1 - Usulan Masalah (2 - 3 Desember 2026)
 - **Apa yang dikerjakan:** Menentukan topik program pencatat nilai kuis harian, siapa penggunanya, masalah penghitungan manual di kelas, serta membatasi fitur agar tetap realistis (kapasitas 50 mahasiswa, KKM tetap `75.0`, mulai dari `0` data, tanpa database atau GUI).
 - **Kendala dan keputusan:** Awalnya sempat ada ide fitur muat data contoh otomatis di menu dan tampilan yang terpisah-pisah. Supaya program lebih ringkas dan mulai dari `0` data sesuai kenyataan di kelas, fitur muat data contoh otomatis ditiadakan dan dipindah ke daftar data contoh terpisah di `data/contoh-data.txt`.
 - **Perubahan yang dilakukan:** Membuat struktur folder awal di repositori (`README.md`, `data/`, `docs/`) dan merapikan nama folder kode yang sempat salah ketik `scr` menjadi `src`.
