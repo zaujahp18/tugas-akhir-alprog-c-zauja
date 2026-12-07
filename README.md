@@ -69,7 +69,7 @@
 - Pernyataan Penggunaan AI: [docs/penggunaan-ai.md](docs/penggunaan-ai.md)
 
 ## 6. Video Presentasi
-- Link Video Presentasi: *(tambahkan tautan video presentasi Anda di sini)*
+- Link Video Presentasi: (https://drive.google.com/drive/folders/1MN3IL0eSc0w96OPFT5pN_cn1ZxS3Buyb)
 
 ## 7. Keterbatasan Program dan Sumber Pustaka
 - **Keterbatasan Program:**
