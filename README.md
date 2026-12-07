@@ -1,6 +1,7 @@
 # Pencatat Nilai Kuis / Latihan Harian berbasis (CLI)
 
  **Nama:** Zauja Ummu Aliyya. HP
+ **NIM :** 2612141
  **Kelas:** MKB 1A
  **Mata Kuliah:** Algoritma dan Pemrograman
 
