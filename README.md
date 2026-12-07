@@ -38,8 +38,8 @@
   ./pencatat-nilai
   ```
 - **Contoh Penggunaan:**
-  Pilih menu `[1]` lalu masukkan 5 data contoh dari [data/contoh-data.txt](data/contoh-data.txt) (`M001` 88.0, `M002` 68.5, `M003` 76.0, `M004` 92.5, `M005` 45.0). Setelah itu pilih `[2]` untuk menampilkan tabel dan rekap:
-  ```text
+  Pilih menu [1] lalu masukkan 5 data contoh dari [data/contoh-data.txt](data/contoh-data.txt) ("M001" 88.0, "M002" 68.5, "M003" 76.0, "M004" 92.5, "M005" 45.0). Setelah itu pilih [2] untuk menampilkan tabel dan rekap:
+text
   No  | ID         | Nama                 | Nilai | Grade | Status
   -----------------------------------------------------------------
   1   | M001       | Andi Pratama         |  88.0 | A     | Lulus
@@ -55,7 +55,7 @@
   - Nilai Terendah  : 45.00 (Eka Saputra)
   - Lulus (KKM 75)  : 3 orang (60.0%)
   - Remedial (< 75) : 2 orang (40.0%)
-  ```
+  
   
 
 ## 5. Tautan Berkas Dokumentasi dan Kode
@@ -79,4 +79,3 @@
   4. Nilai KKM masih tetap 75.0 di dalam kode.
 - **Sumber Pustaka dan Kode:**
   - Pustaka standar bahasa C: `<stdio.h>` (`printf`, `scanf`, `fgets`, `getchar`) dan `<string.h>` (`strlen`, `strcmp`, `strcpy`), tanpa pustaka eksternal.
-  - Kode ditulis sendiri pada src/main.c dengan referensi dokumentasi sintaks standar C serta bantuan AI yang dicatat pada [docs/penggunaan-ai.md](docs/penggunaan-ai.md).
