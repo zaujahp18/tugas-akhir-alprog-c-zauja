@@ -36,9 +36,9 @@ Seluruh kode diletakkan di satu file `src/main.c` agar sederhana, dengan 8 fungs
 7. `urutkanData`: mengurutkan nilai dari terbesar ke terkecil (pilihan `1`) atau terkecil ke terbesar (pilihan `2`), lalu memanggil `tampilkanData`.
 8. `cariData`: meminta ketikan ID, memanggil `cariPosisiID`, lalu menampilkan rincian mahasiswa atau pesan tidak ditemukan.
 
-## 5. Alasan Memilih Bubble Sort dan Linear Search
+## 5. Alasan Memilih Bubble Sort dan Sequential Search
 - **Bubble Sort (untuk mengurutkan nilai):** Cara kerjanya sederhana karena hanya memakai perulangan `for` bersarang untuk membandingkan dua nilai yang bersebelahan dan menukarnya jika urutannya salah. Untuk jumlah data maksimal 50 mahasiswa, cara ini masih sangat cepat dan mudah saya pahami tanpa rumus yang rumit.
-- **Linear Search (untuk mencari ID):** Cara kerjanya mengecek data satu per satu dari indeks `0` sampai data terakhir memakai perulangan `for` dan `strcmp`. Selain mudah dibuat, cara ini bisa langsung dipakai meskipun data belum diurutkan terlebih dahulu.
+- **Sequential Search (untuk mencari ID):** Cara kerjanya mengecek data satu per satu secara berurutan dari indeks `0` sampai data terakhir memakai perulangan `for` dan `strcmp`. Selain mudah dibuat, cara ini bisa langsung dipakai meskipun data belum diurutkan terlebih dahulu.
 
 ## 6. Cara Compile dan Menjalankan Program
 Untuk mengompilasi `src/main.c` dengan `gcc`, jalankan perintah berikut di folder utama proyek:

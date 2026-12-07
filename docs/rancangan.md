@@ -46,7 +46,7 @@ Alasan saya memilih isi struct seperti itu:
 Semua kode saya taruh di satu file `src/main.c` dengan pembagian fungsi di luar `main`:
 1. `buangEnter`: membuang sisa ketikan atau tombol enter di belakang input supaya input berikutnya tidak langsung terlewat.
 2. `bacaTeks`: membaca teks dari keyboard memakai `fgets` dan menghapus tanda enter di akhir kata.
-3. `cariPosisiID`: mengecek posisi data berdasarkan `id` dari indeks pertama sampai terakhir (*Linear Search*). Dipakai oleh `tambahData` (cek ID kembar) dan `cariData`.
+3. `cariPosisiID`: mengecek posisi data berdasarkan `id` dari indeks pertama sampai terakhir (*Sequential Search*). Dipakai oleh `tambahData` (cek ID kembar) dan `cariData`.
 4. `isiGradeStatus`: mengisi huruf grade (`A` mulai 85, `B` mulai 75, `C` mulai 65, `D` mulai 50, `E` di bawah 50) dan status (`Lulus` jika nilai >= 75.0, `Remedial` jika di bawah 75.0).
 5. `tambahData`: mengecek apakah data sudah penuh (50), mengecek ID tidak kosong dan tidak kembar, mengecek nama tidak kosong, mengecek nilai antara 0 sampai 100, lalu menyimpan data baru.
 6. `tampilkanData`: memberi tahu jika data masih kosong, atau mencetak tabel daftar nilai sekaligus rekap kelas (jumlah mahasiswa, rata-rata, nilai tertinggi & terendah beserta namanya, serta jumlah dan persentase yang lulus dan remedial).
@@ -73,4 +73,4 @@ Pilih menu [0-4]:
 ## 5. Kesulitan yang Dialami dan Cara Mengatasinya
 Kesulitan pertama yang saya alami sebagai pemula adalah saat mengetik huruf di bagian angka atau saat menekan tombol enter sesudah `scanf`, menu di terminal jadi melompat atau berulang terus tanpa berhenti. Masalah ini saya atasi dengan membuat fungsi `buangEnter` untuk membuang sisa ketikan dan memakai `bacaTeks` dengan `fgets` untuk input teks.
 
-Kesulitan kedua adalah soal pemisahan file. Awalnya saya sempat mencoba memisah kode ke file `fitur.h` dan `fitur.c` serta memakai pointer (`*` dan `->`), tetapi bagi saya yang baru belajar sampai materi looping, cara itu terasa terlalu rumit. Akhirnya seluruh kode saya satukan di `src/main.c` dan fungsinya dibuat mengembalikan nilai biasa tanpa pointer supaya lebih mudah saya baca dan jelaskan.
+ 

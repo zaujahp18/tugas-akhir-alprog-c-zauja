@@ -7,7 +7,7 @@ Program ini saya buat untuk dipakai di kelas perkuliahan atau sesi praktikum yan
 Saat ini, nilai kuis harian sering masih dicatat di kertas atau file catatan biasa secara terpisah. Masalahnya muncul ketika pengajar ingin langsung tahu gambaran hasil kelas hari itu, misalnya siapa saja yang nilainya sudah mencapai batas lulus, siapa yang harus remedial, berapa nilai rata-rata kelas, dan berapa nilai paling tinggi atau paling rendah. Kalau semua itu dihitung satu per satu dengan kalkulator atau dicek manual dari baris ke baris, pekerjaannya jadi lama dan gampang salah hitung.
 
 ## 3. Bukti Tahap Empathize
-Dari pengalaman saya ikut kelas dan mengobrol singkat dengan seorang asisten praktikum di kampus, kendala yang paling sering terjadi bukan saat mahasiswa mengerjakan kuis, tetapi sesudah kuis dikumpulkan. Asisten sering perlu waktu tambahan hanya untuk menyortir kertas atau catatan nilai agar tahu siapa yang harus dipanggil remedial duluan, serta sering kewalahan saat ada mahasiswa yang datang menanyakan nilainya berdasarkan NIM di antara puluhan data lain.
+Dari pengalaman saya ikut kelas kendala yang paling sering terjadi bukan saat mahasiswa mengerjakan kuis, tetapi sesudah kuis dikumpulkan. Penanggung jawab sering perlu waktu tambahan hanya untuk menyortir kertas atau catatan nilai agar tahu siapa yang harus dipanggil remedial duluan, serta sering kewalahan saat ada mahasiswa yang datang menanyakan nilainya berdasarkan NIM di antara puluhan data lain.
 
 ## 4. Solusi dan Manfaat
 Untuk membantu masalah itu, saya membuat program pencatat nilai kuis harian berbasis terminal memakai bahasa C di berkas `src/main.c`. Pengguna cukup memasukkan ID/NIM, nama, dan nilai angka dari `0` sampai `100`. Program langsung otomatis menentukan grade huruf (`A` sampai `E`) dan status (`Lulus` atau `Remedial`). Setelah itu, pengguna bisa langsung melihat tabel daftar nilai sekaligus rekap kelas dalam satu layar, mengurutkan nilai dari terbesar atau terkecil, dan mencari data mahasiswa lewat ID.
@@ -21,4 +21,4 @@ Supaya pengerjaan tugas ini realistis dan sesuai materi yang baru saya pelajari 
 - Tampilan dibuat khusus di terminal saja tanpa jendela grafis.
 
 ## Rencana Singkat Data dan Cara Kerja
-Data mahasiswa akan disimpan dalam array dari `struct Siswa` berkapasitas 50. Untuk mengurutkan nilai saya memakai cara tukar posisi berulang (*Bubble Sort*), sedangkan untuk mencari data berdasarkan ID saya memakai pengecekan satu per satu dari awal sampai akhir (*Linear Search*).
+Data mahasiswa akan disimpan dalam array dari `struct Siswa` berkapasitas 50. Untuk mengurutkan nilai saya memakai cara tukar posisi berulang , sedangkan untuk mencari data berdasarkan ID saya memakai pengecekan satu per satu dari awal sampai akhir 

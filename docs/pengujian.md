@@ -2,7 +2,7 @@
 
 Program `src/main.c` sudah dicek kompilasinya memakai `gcc -Wall -Wextra -Werror src/main.c` dan berhasil tanpa peringatan atau error.
 
-Pada laptop Windows yang saya pakai, file `.exe` hasil compile diblokir oleh kebijakan keamanan laptop (*Device Guard / Application Control*) sehingga tidak bisa dijalankan langsung lewat PowerShell atau CMD. Selain itu, saat sempat dicoba di terminal web GitHub Codespaces, tombol `Enter` di browser sempat terhapus/terganggu oleh input browser sehingga disarankan memakai `Ctrl + J` atau OnlineGDB. Karena kendala di laptop tersebut, pada versi akhir `src/main.c` yang sudah disederhanakan ke satu file tanpa pointer, pemeriksaan langsung di laptop baru sampai tahap compile bersih, sedangkan rincian skenario uji disiapkan untuk dijalankan di OnlineGDB atau Codespaces memakai 5 data dari `data/contoh-data.txt`.
+Pada laptop Windows yang saya pakai, file `.exe` hasil compile diblokir oleh kebijakan keamanan laptop (*Device Guard / Application Control*) sehingga tidak bisa dijalankan langsung lewat PowerShell atau CMD. Selain itu, saat sempat dicoba di terminal web GitHub Codespaces, tombol `Enter` di browser sempat terhapus/terganggu oleh input browser sehingga disarankan memakai `Ctrl + J` atau OnlineGDB. Karena kendala di laptop tersebut, pada versi akhir `src/main.c` pemeriksaan langsung di laptop baru sampai tahap compile bersih, sedangkan rincian skenario uji disiapkan untuk dijalankan di OnlineGDB atau Codespaces memakai 5 data dari `data/contoh-data.txt`.
 
 ## Tabel Kasus Uji
 
