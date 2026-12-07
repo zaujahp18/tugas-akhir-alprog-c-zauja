@@ -39,7 +39,7 @@
   ```
 - **Contoh Penggunaan:**
   Pilih menu [1] lalu masukkan 5 data contoh dari [data/contoh-data.txt](data/contoh-data.txt) ("M001" 88.0, "M002" 68.5, "M003" 76.0, "M004" 92.5, "M005" 45.0). Setelah itu pilih [2] untuk menampilkan tabel dan rekap:
-text
+```text
   No  | ID         | Nama                 | Nilai | Grade | Status
   -----------------------------------------------------------------
   1   | M001       | Andi Pratama         |  88.0 | A     | Lulus
