@@ -11,7 +11,7 @@
 - Batasan: Data tersimpan sementara di memori selama program berjalan, kapasitas maksimal 50 mahasiswa, KKM tetap 75.0, program selalu mulai dari 0 data (tanpa muat data contoh otomatis di menu), dan berjalan di terminal saja tanpa GUI.
 
 ## 2. Daftar Fitur dan Pemetaan Konsep (src/main.c)
-- Array of Struct: struct Siswa (src/main.c baris 4-11) menyimpan id[15], nama[50], nilai, grade, dan lulus, dideklarasikan sebagai struct Siswa data[50] di main (baris 315).
+- Array of Struct: struct Siswa (src/main.c ) menyimpan id[15], nama[50], nilai, grade, dan lulus, dideklarasikan sebagai struct Siswa data[50] di main.
 - Fungsi di luar main:
   - buangEnter : membuang sisa ketikan atau tombol enter.
   - cariPosisiID : mencari posisi data berdasarkan ID.
