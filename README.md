@@ -13,17 +13,18 @@
 ## 2. Daftar Fitur dan Pemetaan Konsep (src/main.c)
 - Array of Struct dipakai di struct Siswa (src/main.c ) menyimpan id[15], nama[50], nilai, grade, dan lulus, dideklarasikan sebagai struct Siswa data[50] di main.
 - Fungsi di luar main:
-  - buangEnter : membuang sisa ketikan atau tombol enter.
-  - cariPosisiID : mencari posisi data berdasarkan ID.
-  - hitungGrade : menentukan grade huruf (A-E) dari nilai.
-  - tambahData : menu [1] untuk menambah data dengan validasi kapasitas (50), ID unik, nama tidak kosong, dan rentang nilai 0-100, serta status lulus.
-  - tampilkanData : menu [2] untuk menampilkan tabel nilai dan rekap kelas (total, rata-rata, nilai tertinggi & terendah, jumlah & persentase lulus/remedial).
-  - urutkanData : menu [3] untuk mengurutkan nilai lalu memanggil tampilkanData.
-  - cariData : menu [4] untuk mencari data berdasarkan ID lalu menampilkan detail mahasiswa.
+ buangEnter : membuang sisa ketikan atau tombol enter.
+ cariPosisiID : mencari posisi data berdasarkan ID.
+ hitungGrade : menentukan grade huruf (A-E) dari nilai.
+ tambahData : menu [1] untuk menambah data dengan validasi kapasitas (50), ID unik, nama tidak kosong, dan rentang nilai 0-100, serta status lulus.
+ tampilkanData : menu [2] untuk menampilkan tabel nilai dan rekap kelas (total, rata-rata, nilai tertinggi & terendah, jumlah & persentase lulus/remedial).
+ urutkanData : menu [3] untuk mengurutkan nilai lalu memanggil tampilkanData.
+ cariData : menu [4] untuk mencari data berdasarkan ID lalu menampilkan detail mahasiswa.
 - Sorting: Bubble Sort pada fungsi urutkanData, mendukung urutan nilai terbesar ke terkecil (opsi 1) dan terkecil ke terbesar (opsi 2).
 - Searching: Sequential Search pada fungsi cariPosisiID, dipakai oleh cariData dan cek ID duplikat di tambahData.
 
 ## 3. Alur Program (Flowchart)
+dibuat menggunakan flowchart.io https://app.diagrams.net/#
 <img width="929" height="1372" alt="Flowchart drawio" src="https://github.com/user-attachments/assets/315b3932-4535-4c62-83fc-1460f9e067d5" />
 
 ## 4. Kompilasi, Cara Menjalankan, dan Contoh Penggunaan
@@ -68,13 +69,13 @@
 - Pernyataan Penggunaan AI: [docs/penggunaan-ai.md](docs/penggunaan-ai.md)
 
 ## 6. Video Presentasi
-- Link Video Presentasi: (https://drive.google.com/drive/folders/1MN3IL0eSc0w96OPFT5pN_cn1ZxS3Buyb)
+ Link Video Presentasi: (https://drive.google.com/drive/folders/1MN3IL0eSc0w96OPFT5pN_cn1ZxS3Buyb)
 
 ## 7. Keterbatasan Program dan Sumber Pustaka
-- **Keterbatasan Program:**
+ **Keterbatasan Program:**
   1. Data belum tersimpan ke file sehingga hilang saat program ditutup.
   2. Kapasitas maksimal hanya 50 mahasiswa dalam satu sesi kuis.
   3. Belum tersedia fitur ubah atau hapus data mahasiswa.
   4. Nilai KKM masih tetap 75.0 di dalam kode.
-- **Sumber Pustaka dan Kode:**
-  - Pustaka standar bahasa C: `<stdio.h>` (`printf`, `scanf`, `fgets`, `getchar`) dan `<string.h>` (`strlen`, `strcmp`, `strcpy`), tanpa pustaka eksternal.
+  **Sumber Pustaka dan Kode:**
+   Pustaka standar bahasa C: <stdio.h> (printf, scanf, fgets, getchar) dan <string.h> (strlen, strcmp, strcpy), tanpa pustaka eksternal.
