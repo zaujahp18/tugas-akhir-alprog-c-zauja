@@ -20,8 +20,8 @@
  tampilkanData : menu [2] untuk menampilkan tabel nilai dan rekap kelas (total, rata-rata, nilai tertinggi & terendah, jumlah & persentase lulus/remedial).
  urutkanData : menu [3] untuk mengurutkan nilai lalu memanggil tampilkanData.
  cariData : menu [4] untuk mencari data berdasarkan ID lalu menampilkan detail mahasiswa.
- Sorting: Bubble Sort pada fungsi urutkanData, mendukung urutan nilai terbesar ke terkecil (opsi 1) dan terkecil ke terbesar (opsi 2).
- Searching: Sequential Search pada fungsi cariPosisiID, dipakai oleh cariData dan cek ID duplikat di tambahData.
+ Sorting: Menggunakan algoritma sorting, tepatnya Bubble Sort, pada fungsi urutkanData, yang mendukung pengurutan nilai dari terbesar ke terkecil (opsi 1) maupun terkecil ke terbesar (opsi 2).
+ Searching: Menggunakan algoritma searching, yaitu Sequential Search, pada fungsi cariPosisiID, yang dimanfaatkan oleh cariData serta untuk mengecek ID duplikat pada tambahData.
 
 ## 3. Alur Program (Flowchart)
 dibuat menggunakan flowchart.io (https://app.diagrams.net/#G1hwxhE1miLzXqnWTw-Xuh43KiPsmHxrrU#%7B%22pageId%22%3A%22HtYV9O8YKONk1CKok7mG%22%7D)
