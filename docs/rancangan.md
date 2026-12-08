@@ -1,7 +1,7 @@
 # Rancangan Program
 
 ## 1. Langkah Kerja Program (Pseudocode Sederhana)
-Alur awal program juga sudah saya gambarkan pada berkas `docs/flowchart-main.png`. Secara sederhana, langkah kerja program di `src/main.c` adalah sebagai berikut:
+Alur awal program sudah saya gambarkan pada berkas docs/flowchart-main.png. Secara sederhana, langkah kerja program di src/main.c adalah sebagai berikut:
 
 ```text
 Mulai
@@ -23,7 +23,7 @@ Selesai
 ```
 
 ## 2. Bentuk Struct Data
-Di dalam `src/main.c`, saya memakai `MAX_DATA = 50`, `KKM = 75.0f`, dan `struct Siswa`:
+Di dalam src/main.c, saya memakai MAX_DATA = 50, KKM = 75.0f, dan struct Siswa:
 
 ```c
 typedef struct {
@@ -36,22 +36,22 @@ typedef struct {
 ```
 
 Alasan saya memilih isi struct seperti itu:
-- `id[15]`: untuk menyimpan NIM/ID mahasiswa yang berupa gabungan huruf dan angka.
-- `nama[50]`: cukup panjang untuk menampung nama lengkap mahasiswa beserta spasi.
-- `nilai`: memakai `float` supaya bisa menampung nilai desimal seperti `68.5` atau `92.5`.
-- `grade[3]`: untuk menyimpan huruf nilai (`A`, `B`, `C`, `D`, atau `E`).
-- `status[12]`: untuk menyimpan tulisan `Lulus` atau `Remedial`.
+- id[15]: untuk menyimpan NIM/ID mahasiswa yang berupa gabungan huruf dan angka.
+- nama[50]: cukup panjang untuk menampung nama lengkap mahasiswa beserta spasi.
+- nilai: memakai float supaya bisa menampung nilai desimal seperti 68.5 atau 92.5.
+- grade[3]: untuk menyimpan huruf nilai (A, B, C, D, atau E).
+- status[12]: untuk menyimpan tulisan Lulus atau Remedial.
 
-## 3. Daftar Fungsi di `src/main.c`
-Semua kode saya taruh di satu file `src/main.c` dengan pembagian fungsi di luar `main`:
-1. `buangEnter`: membuang sisa ketikan atau tombol enter di belakang input supaya input berikutnya tidak langsung terlewat.
-2. `bacaTeks`: membaca teks dari keyboard memakai `fgets` dan menghapus tanda enter di akhir kata.
-3. `cariPosisiID`: mengecek posisi data berdasarkan `id` dari indeks pertama sampai terakhir (*Sequential Search*). Dipakai oleh `tambahData` (cek ID kembar) dan `cariData`.
-4. `isiGradeStatus`: mengisi huruf grade (`A` mulai 85, `B` mulai 75, `C` mulai 65, `D` mulai 50, `E` di bawah 50) dan status (`Lulus` jika nilai >= 75.0, `Remedial` jika di bawah 75.0).
-5. `tambahData`: mengecek apakah data sudah penuh (50), mengecek ID tidak kosong dan tidak kembar, mengecek nama tidak kosong, mengecek nilai antara 0 sampai 100, lalu menyimpan data baru.
-6. `tampilkanData`: memberi tahu jika data masih kosong, atau mencetak tabel daftar nilai sekaligus rekap kelas (jumlah mahasiswa, rata-rata, nilai tertinggi & terendah beserta namanya, serta jumlah dan persentase yang lulus dan remedial).
-7. `urutkanData`: mengurutkan data berdasarkan nilai memakai *Bubble Sort* (pilihan `1` dari nilai terbesar ke terkecil, pilihan `2` dari terkecil ke terbesar), lalu langsung memanggil `tampilkanData`.
-8. `cariData`: meminta ID/NIM dari pengguna, memanggil `cariPosisiID`, lalu menampilkan rincian data jika ketemu atau pesan tidak ditemukan jika tidak ada.
+## 3. Daftar Fungsi di src/main.c
+Semua kode saya taruh di satu file src/main.c dengan pembagian fungsi di luar main:
+1. buangEnter: membuang sisa ketikan atau tombol enter di belakang input supaya input berikutnya tidak langsung terlewat.
+2. bacaTeks: membaca teks dari keyboard memakai fgets dan menghapus tanda enter di akhir kata.
+3. cariPosisiID: mengecek posisi data berdasarkan id dari indeks pertama sampai terakhir Sequential Search. Dipakai oleh tambahData (cek ID kembar) dan cariData.
+4. isiGradeStatus: mengisi huruf grade (A mulai 85, B mulai 75, C mulai 65, D mulai 50, E di bawah 50) dan status (Lulus jika nilai >= 75.0, Remedial jika di bawah 75.0).
+5. tambahData: mengecek apakah data sudah penuh (50), mengecek ID tidak kosong dan tidak kembar, mengecek nama tidak kosong, mengecek nilai antara 0 sampai 100, lalu menyimpan data baru.
+6. tampilkanData: memberi tahu jika data masih kosong, atau mencetak tabel daftar nilai sekaligus rekap kelas (jumlah mahasiswa, rata-rata, nilai tertinggi & terendah beserta namanya, serta jumlah dan persentase yang lulus dan remedial).
+7. urutkanData: mengurutkan data berdasarkan nilai memakai Bubble Sort (pilihan 1 dari nilai terbesar ke terkecil, pilihan 2 dari terkecil ke terbesar), lalu langsung memanggil tampilkanData.
+8. cariData: meminta ID/NIM dari pengguna, memanggil cariPosisiID, lalu menampilkan rincian data jika ketemu atau pesan tidak ditemukan jika tidak ada.
 
 ## 4. Tampilan Menu di Terminal
 
@@ -71,6 +71,6 @@ Pilih menu [0-4]:
 ```
 
 ## 5. Kesulitan yang Dialami dan Cara Mengatasinya
-Kesulitan pertama yang saya alami sebagai pemula adalah saat mengetik huruf di bagian angka atau saat menekan tombol enter sesudah `scanf`, menu di terminal jadi melompat atau berulang terus tanpa berhenti. Masalah ini saya atasi dengan membuat fungsi `buangEnter` untuk membuang sisa ketikan dan memakai `bacaTeks` dengan `fgets` untuk input teks.
+Kesulitan pertama yang saya alami sebagai pemula adalah saat mengetik huruf di bagian angka atau saat menekan tombol enter sesudah scanf, menu di terminal jadi melompat atau berulang terus tanpa berhenti. Masalah ini saya atasi dengan membuat fungsi buangEnter untuk membuang sisa ketikan dan memakai bacaTeks dengan fgets untuk input teks.
 
  
