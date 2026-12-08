@@ -7,8 +7,8 @@
 ## 1. Ringkasan Masalah, Pengguna, Solusi, dan Batasan
 **Calon Pengguna:** Dosen, asisten dosen, atau penanggung jawab mata kuliah.
 **Masalah:** Pencatatan nilai kuis harian secara manual di kertas atau catatan terpisah menyulitkan rekap cepat, seperti menghitung rata-rata kelas, mencari nilai tertinggi dan terendah, memisahkan mahasiswa lulus dan remedial, serta mencari nilai lewat ID/NIM.
- Solusi: Aplikasi terminal (CLI) berbahasa C pada src/main.c untuk mencatat nilai kuis (0.0-100.0), mengisi grade (A-E) dan status (Lulus/Remedial dengan KKM 75.0) otomatis, menampilkan tabel beserta rekap kelas dalam satu layar, mengurutkan nilai, dan mencari mahasiswa berdasarkan ID.
- Batasan: Data tersimpan sementara di memori selama program berjalan, kapasitas maksimal 50 mahasiswa, KKM tetap 75.0, program selalu mulai dari 0 data (tanpa muat data contoh otomatis di menu), dan berjalan di terminal saja tanpa GUI.
+**Solusi:** Aplikasi terminal (CLI) berbahasa C pada src/main.c untuk mencatat nilai kuis (0.0-100.0), mengisi grade (A-E) dan status (Lulus/Remedial dengan KKM 75.0) otomatis, menampilkan tabel beserta rekap kelas dalam satu layar, mengurutkan nilai, dan mencari mahasiswa berdasarkan ID.
+ **Batasan:** Data tersimpan sementara di memori selama program berjalan, kapasitas maksimal 50 mahasiswa, KKM tetap 75.0, program selalu mulai dari 0 data (tanpa muat data contoh otomatis di menu), dan berjalan di terminal saja tanpa GUI.
 
 ## 2. Daftar Fitur dan Pemetaan Konsep (src/main.c)
  Array of Struct dipakai di struct Siswa (src/main.c ) menyimpan id[15], nama[50], nilai, grade, dan lulus, dideklarasikan sebagai struct Siswa data[50] di main.
@@ -60,14 +60,14 @@ dibuat menggunakan flowchart.io (https://app.diagrams.net/#G1hwxhE1miLzXqnWTw-Xu
   ```
 
 ## 5. Tautan Berkas Dokumentasi dan Kode
- Kode Program: [src/main.c](src/main.c)
- Data Contoh Demo: [data/contoh-data.txt](data/contoh-data.txt)
- Usulan Masalah: [docs/usulan-masalah.md](docs/usulan-masalah.md)
- Rancangan Program: [docs/rancangan.md](docs/rancangan.md)
- Laporan Akhir: [docs/laporan.md](docs/laporan.md)
- Pengujian Program: [docs/pengujian.md](docs/pengujian.md)
- Catatan Proses: [docs/catatan-proses.md](docs/catatan-proses.md)
- Pernyataan Penggunaan AI: [docs/penggunaan-ai.md](docs/penggunaan-ai.md)
+1.Kode Program: [src/main.c](src/main.c)
+2.Data Contoh Demo: [data/contoh-data.txt](data/contoh-data.txt)
+3.Usulan Masalah: [docs/usulan-masalah.md](docs/usulan-masalah.md)
+4.Rancangan Program: [docs/rancangan.md](docs/rancangan.md)
+5.Laporan Akhir: [docs/laporan.md](docs/laporan.md)
+6.Pengujian Program: [docs/pengujian.md](docs/pengujian.md)
+7.Catatan Proses: [docs/catatan-proses.md](docs/catatan-proses.md)
+8.Pernyataan Penggunaan AI: [docs/penggunaan-ai.md](docs/penggunaan-ai.md)
 
 ## 6. Video Presentasi
  Link Video Presentasi: (https://drive.google.com/drive/folders/1MN3IL0eSc0w96OPFT5pN_cn1ZxS3Buyb)
