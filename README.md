@@ -32,13 +32,13 @@ dibuat menggunakan flowchart.io (https://app.diagrams.net/#G1hwxhE1miLzXqnWTw-Xu
  Compiler dan Lingkungan Pengujian: Dikompilasi dengan gcc (MinGW-W64 16.2.0). Pada perangkat Windows dengan pembatasan eksekusi .exe lokal (*Device Guard*), uji jalan interaktif dapat dilakukan lewat GitHub Codespaces, WSL, atau OnlineGDB.
  **Perintah Kompilasi:**
   ```bash
-  cd tugas-akhir-alprog-c-zauja
-gcc -Wall -Wextra -Werror src/main.c -o pencatat-nilai
-./pencatat-nilai
+  gcc -Wall -Wextra -Werror src/main.c -o pencatat-nilai
   ```
  **Cara Menjalankan:**
   ```bash
-  ./pencatat-nilai
+  cd tugas-akhir-alprog-c-zauja
+gcc -Wall -Wextra -Werror src/main.c -o pencatat-nilai
+./pencatat-nilai
   ```
  **Contoh Penggunaan:**
   Pilih menu [1] lalu masukkan 5 data contoh dari [data/contoh-data.txt](data/contoh-data.txt) ("M001" 88.0, "M002" 68.5, "M003" 76.0, "M004" 92.5, "M005" 45.0). Setelah itu pilih [2] untuk menampilkan tabel dan rekap:
