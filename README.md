@@ -32,7 +32,9 @@ dibuat menggunakan flowchart.io (https://app.diagrams.net/#G1hwxhE1miLzXqnWTw-Xu
  Compiler dan Lingkungan Pengujian: Dikompilasi dengan gcc (MinGW-W64 16.2.0). Pada perangkat Windows dengan pembatasan eksekusi .exe lokal (*Device Guard*), uji jalan interaktif dapat dilakukan lewat GitHub Codespaces, WSL, atau OnlineGDB.
  **Perintah Kompilasi:**
   ```bash
-  gcc -Wall -Wextra src/main.c -o pencatat-nilai
+  cd tugas-akhir-alprog-c-zauja
+gcc -Wall -Wextra -Werror src/main.c -o pencatat-nilai
+./pencatat-nilai
   ```
  **Cara Menjalankan:**
   ```bash
